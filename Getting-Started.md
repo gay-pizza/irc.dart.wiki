@@ -1,4 +1,5 @@
 ## Adding the Dependency
+
 Add the following to your pubspec.yaml
 ```yaml
 dependencies:
@@ -6,10 +7,30 @@ dependencies:
 ```
 After that, run `pub install`
 
-## Using the Library
+## Import the Library
 
-Import the library:
 ```dart
 import 'package:irc/irc.dart';
 ```
-Then use it!
+
+## Use the Library
+
+```dart
+var config = new BotConfig(
+  nickname: "DartExampleBot",
+  host: "irc.esper.net",
+  port: 6667
+);
+
+var bot = new CommandBot(config);
+
+bot.register((ReadyEvent event) {
+  event.join("#irc.dart");
+});
+
+bot.command("hello").listen((CommandEvent event) {
+  event.reply("> Hello World!");
+});
+
+bot.connect();
+```
