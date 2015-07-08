@@ -5,43 +5,33 @@ Add the following to your pubspec.yaml
 dependencies:
   irc: ">=2.1.6 <2.2.0"
 ```
-After that, run `pub install`
-
-## Import the Library
-
-```dart
-import 'package:irc/irc.dart';
-```
+After that, run `pub get`
 
 ## Use the Library
 
+From the soon to be released v3.0.0, irc.dart now supports user objects, which are global across the client. This means you don't have to deal with nicknames anymore.
 ```dart
+import "package:irc/client.dart";
+
+// This stores our configuration for this client
 var config = new Configuration(host: "irc.esper.net", port: 6667, nickname: "DartBot", username: "DartBot");
-var bot = new CommandBot(config, prefix: ".");
+// "Primary" IRC class
+var client = new Client(config);
 
-bot.onEvent(MOTDEvent).listen((event) {
-  print(event.message);
-});
+main() {
+  // Register an onReady event handler
+  client.onReady.listen((event) {
+    // Join a channel
+    event.join("#directcode");
+  });
 
-bot.onReady.listen((event) {
-  event.join("#directcode");
-});
-  
-bot.onMessage.listen((event) {
-  print("<${event.target}><${event.from}> ${event.message}");
-});
-  
-bot.command("help", (CommandEvent event) {
-  event.reply("> ${Color.BLUE}Commands${Color.RESET}: ${bot.commandNames().join(', ')}");
-});
+  // Register an onMessage event handler    
+  client.onMessage.listen((event) {
+    // Log any message events to the console
+    print("<${event.target.name}><${event.from.name}> ${event.message}");
+  });
 
-bot.onBotJoin.listen((event) {
-  print("Joined ${event.channel.name}");
-});
-
-bot.onBotPart.listen((event) {
-  print("Left ${event.channel.name}");
-});
-
-bot.connect();
+  // Connect to the server
+  client.connect();
+}
 ```
