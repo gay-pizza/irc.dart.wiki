@@ -135,3 +135,51 @@ Fired when a user turns on away mode.
 ## WhowasEvent
 ### Description
 Fired when a whowas message is received from the server.
+
+## NickChangeEvent
+### Description
+Fired when the client's, or another user's nick changes.
+
+## UserLoggedInEvent
+### Description
+Fired when a user logs in, part of the IRCv3.1 account-notify extension.
+
+## UserLoggedOutEvent
+### Description
+Fired when a user logs out, part of the IRCv3.1 account-notify extension.
+
+## WhoisEvent
+### Description
+Fired when the WHOIS query results are received.
+
+## PongEvent
+### Description
+Fired when the client sends the pong response to the server.
+
+## ActionEvent
+### Description
+Fired when a user performs an action.
+
+## KickEvent
+### Description
+Fired when a user is kicked from a channel.
+
+## CTCPEvent
+### Description
+Fired when a user sends a CTCP.
+
+## MOTDEvent
+### Description
+Fired when the MOTD is completely received.
+
+## ServerSupportsEvent
+### Description
+Fired when the server sends the ISUPPORT information.
+
+## InviteEvent
+### Description
+Fired when the client is invited to a channel.
+
+## UserInvitedEvent
+### Description
+Fired when a user is invited to a channel.
