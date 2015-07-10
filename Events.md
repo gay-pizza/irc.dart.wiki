@@ -1,5 +1,3 @@
-# Events
-
 ## ConnectEvent
 ### Description
 Fired when the client is connected to the server.
