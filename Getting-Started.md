@@ -9,7 +9,7 @@ After that, run `pub get`
 
 ## Use the Library
 
-From the soon to be released v3.0.0, irc.dart now supports user objects, which are global across the client. This means you don't have to deal with nicknames anymore.
+From v3.0.0, irc.dart now supports user objects, which are global across the client. This means you don't have to deal with nicknames anymore.
 ```dart
 import "package:irc/client.dart";
 
