@@ -20,16 +20,16 @@ var client = new Client(config);
 
 main() async {
   // Register an onReady event handler
-  await for (var event in client.onReady) {
+  client.onReady.listen((event) {
     // Join a channel
     event.join("#directcode");
-  }
+  });
 
   // Register an onMessage event handler    
-  await for (var event in client.onMessage)
+  client.onMessage.listen((event) {
     // Log any message events to the console
     print("<${event.target.name}><${event.from.name}> ${event.message}");
-  }
+  });
 
   // Connect to the server
   client.connect();
