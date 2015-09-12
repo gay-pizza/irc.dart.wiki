@@ -18,18 +18,18 @@ var config = new Configuration(host: "irc.esper.net", port: 6667, nickname: "Dar
 // "Primary" IRC class
 var client = new Client(config);
 
-main() {
+main() async {
   // Register an onReady event handler
-  client.onReady.listen((event) {
+  await for (var event in client.onReady) {
     // Join a channel
     event.join("#directcode");
-  });
+  }
 
   // Register an onMessage event handler    
-  client.onMessage.listen((event) {
+  await for (var event in client.onMessage)
     // Log any message events to the console
     print("<${event.target.name}><${event.from.name}> ${event.message}");
-  });
+  }
 
   // Connect to the server
   client.connect();
