@@ -3,7 +3,7 @@
 Add the following to your pubspec.yaml
 ```yaml
 dependencies:
-  irc: ">=2.1.6 <2.2.0"
+  irc: ">=2.1.6 <3"
 ```
 After that, run `pub get`
 
