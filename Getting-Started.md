@@ -3,13 +3,14 @@
 Add the following to your pubspec.yaml
 ```yaml
 dependencies:
-  irc: ">=2.1.6 <3"
+  irc: "^3.0.1"
 ```
 After that, run `pub get`
 
 ## Use the Library
 
 From v3.0.0, irc.dart now supports user objects, which are global across the client. This means you don't have to deal with nicknames anymore.
+
 ```dart
 import "package:irc/client.dart";
 
