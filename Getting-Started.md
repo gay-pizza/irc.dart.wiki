@@ -1,9 +1,11 @@
 ## Adding the Dependency
 
+irc.dart v4.0.0 is the first version to be Dart 2 compatible.
+
 Add the following to your pubspec.yaml
 ```yaml
 dependencies:
-  irc: "^3.0.1"
+  irc: "^4.0.0"
 ```
 After that, run `pub get`
 
@@ -23,7 +25,7 @@ main() async {
   // Register an onReady event handler
   client.onReady.listen((event) {
     // Join a channel
-    event.join("#directcode");
+    event.join("#your-channel");
   });
 
   // Register an onMessage event handler    
