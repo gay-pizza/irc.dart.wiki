@@ -7,7 +7,7 @@ Add the following to your pubspec.yaml
 dependencies:
   irc: "^4.0.0"
 ```
-After that, run `pub get`
+After that, run `dart pub get`
 
 ## Use the Library
 
