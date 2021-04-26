@@ -17,9 +17,9 @@ From v3.0.0, irc.dart now supports user objects, which are global across the cli
 import "package:irc/client.dart";
 
 // This stores our configuration for this client
-var config = new Configuration(host: "irc.esper.net", port: 6667, nickname: "DartBot", username: "DartBot");
+var config = Configuration(host: "irc.esper.net", port: 6667, nickname: "DartBot", username: "DartBot");
 // "Primary" IRC class
-var client = new Client(config);
+var client = Client(config);
 
 main() async {
   // Register an onReady event handler
